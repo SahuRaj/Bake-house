@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kay's Bake House</title>
+<meta name="claude:search" content="Website for Kay's Bake House, a bakery in Visakhapatnam with Softy House ice cream and Bowl House combo bowls. Visitors browse cakes, pastries, puffs, breads, cookies, tarts, desserts, softy, bowls and snacks, add items to an enquiry list and send it as a WhatsApp order with pickup or delivery details. Olive green, gold and cream bakery look with product photos, celebration enquiries and outlet list.">
+<meta name="description" content="Kay's Bake House, Visakhapatnam. Custom cakes, pastries, puffs, breads, cookies, softy ice cream and combo bowls. Order on WhatsApp for pickup or delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6efe4,#1f1f17);--card:light-dark(#fffaf2,#2b2b20);--ink:light-dark(#3a2418,#f1e6d3);--soft:light-dark(#6e5a4b,#c9bba6);--olive:#4f4e37;--olive2:#3f3e2b;--gold:#b8955a;--gold2:light-dark(#9a7a42,#d4b47a);--line:light-dark(#e6dac7,#3c3b2d);--veg:#2e8b3a;--nonveg:#b3261e;--wa:#1f9d55}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:1.5px solid transparent;font-weight:500;text-decoration:none;cursor:pointer;background:var(--gold);color:#fff}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.wa{background:var(--wa)}.btn.ol{background:var(--olive);color:#f6efe4}.btn.ghost{background:transparent;border-color:currentColor;color:inherit}
+.sub{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:50px;height:50px;object-fit:cover;border-radius:10px}
+.brand b{font-family:"Cormorant Garamond",serif;font-size:24px;line-height:1}
+.brand small{display:block;font-size:12px;color:var(--soft)}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--gold2)}
+.cartbtn{position:relative;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--olive);color:#f6efe4;cursor:pointer;font-weight:500;display:flex;align-items:center;gap:8px}
+@media(max-width:600px){.brand small{display:none}.brand b{font-size:20px;white-space:nowrap}.brand img{width:42px;height:42px}.cartbtn .lbl{display:none}}
+.cartbtn i{font-style:normal;background:var(--gold);color:#fff;border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+@media(max-width:860px){nav{display:none}.cartbtn{margin-left:auto}}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="img/logo-kays.jpg" alt="Kay's Bake House logo"><span><b>Kay's Bake House</b><small>Visakhapatnam</small></span></a>
+    <nav><a href="#menu">Menu</a><a href="#bowls">Bowl House</a><a href="#celebrate">Celebrations</a><a href="#outlets">Outlets</a></nav>
+    <button class="cartbtn" id="openCart" aria-label="Open order list"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="lbl">Order list</span> <i id="count">0</i></button>
+  </div>
+</header>
+
+<style>
+.hero{background:var(--olive);color:#f6efe4}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding-top:48px;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,6vw,66px);color:#f6efe4}
+.hero h1 em{color:#e3c58c}
+.hero p{font-size:18px;color:#e2d8c5;max-width:30em;margin:18px 0 26px}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hero .ghost{color:#f6efe4}
+.hero figure{margin:0;border-radius:200px 200px 24px 24px;overflow:hidden;border:2px solid var(--gold);aspect-ratio:11/12;max-height:560px;justify-self:center;width:100%}
+.hero figure img{width:100%;height:100%;object-fit:cover}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;font-size:14px;color:#e3c58c}.tags span{border:1px solid #8a7a52;border-radius:999px;padding:4px 12px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:32px}.hero figure{max-width:420px}}
+</style>
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Baked with <em>love</em>.<br>Made for you.</h1>
+      <p>Custom cakes, fresh breads, puffs, pastries, softy ice cream and now hearty combo bowls, from our ovens in Vizag. Pick what you like and send us your order on WhatsApp.</p>
+      <div class="acts">
+        <a class="btn" href="#menu">See the menu</a>
+        <a class="btn ghost" id="heroWa" href="https://wa.me/919177651999" target="_blank" rel="noopener">WhatsApp us</a>
+      </div>
+      <div class="tags"><span>Custom cakes</span><span>Dessert tables</span><span>Corporate orders</span><span>Bulk orders</span></div>
+    </div>
+    <figure><img src="img/hero.jpg" alt="Chocolate truffle cake, a pastry slice and a softy cone"></figure>
+  </div>
+</section>
+
+<style>
+.brands{padding:56px 0 10px}
+.brands .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bt{display:flex;gap:16px;align-items:center;padding:18px;border:1px solid var(--line);border-radius:20px;background:var(--card);text-decoration:none}
+.bt img,.bt .bw{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none}
+.bt .bw{background:var(--olive);color:#e3c58c;display:grid;place-items:center;font:600 30px "Cormorant Garamond",serif}
+.bt h3{font-size:26px}
+.bt p{margin:4px 0 0;font-size:15px;color:var(--soft)}
+.bt:hover{border-color:var(--gold)}
+@media(max-width:820px){.brands .grid{grid-template-columns:1fr}}
+</style>
+<section class="brands">
+  <div class="wrap grid">
+    <a class="bt" href="#menu" data-jump="cakes"><img src="img/cake-chocolate-truffle.jpg" alt=""><div><h3>Bake House</h3><p>Cakes, pastries, breads, puffs, cookies and tea-time bakes</p></div></a>
+    <a class="bt" href="#menu" data-jump="softy"><img src="img/logo-softy.jpg" alt=""><div><h3>Softy House</h3><p>Creamy soft-serve in five flavours with toppings</p></div></a>
+    <a class="bt" href="#bowls"><span class="bw"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 20h8M9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg></span><div><h3>Bowl House</h3><p>Fried rice and noodle combo bowls, veg and non-veg</p></div></a>
+  </div>
+</section>
+
+<style>
+.menu{padding:56px 0}
+.mhead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.mhead p{margin:8px 0 0}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;position:sticky;top:68px;z-index:5;background:var(--bg)}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.tabs button[aria-selected=true]{background:var(--olive);border-color:var(--olive);color:#f6efe4}
+.cline{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold2);margin:8px 0 18px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.it .ph{aspect-ratio:1;background:#efe5d4;overflow:hidden}
+.it .ph img{width:100%;height:100%;object-fit:cover}
+.it .ph.fit{background:#f4eade}.it .ph.fit img{object-fit:contain;padding-top:8px}
+.more{margin-top:22px}.more h4{font:600 24px "Cormorant Garamond",serif;margin:0 0 10px}
+.mlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.mi{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 16px}
+.mi h3{font-size:21px;flex:1}
+.mi .add,.mi .step{margin:0;width:118px;flex:none}
+.it .ph.none{display:grid;place-items:center;background:var(--olive);color:#e3c58c;font:italic 600 54px "Cormorant Garamond",serif}
+.it .bd{padding:12px 12px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.it h3{font-size:21px}
+.it .note{font-size:13px;color:var(--soft);margin-top:-6px}
+.add{margin-top:auto;min-height:44px;border-radius:12px;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font-weight:600;cursor:pointer}
+.add:hover{background:var(--gold);color:#fff}
+.step{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border-radius:12px;background:var(--gold);color:#fff;min-height:44px}
+.step button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
+.step span{font-weight:600}
+.tops{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.tops b{margin-right:6px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.softycart{margin-top:26px;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.softycart img{border-radius:14px}
+@media(max-width:600px){.items{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.it h3{font-size:19px}.softycart{grid-template-columns:1fr}}
+</style>
+<section class="menu" id="menu">
+  <div class="wrap">
+    <div class="mhead">
+      <div><h2>Our menu</h2><p class="sub">Tap Add on anything you like. Prices are confirmed on WhatsApp.</p></div>
+    </div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Menu categories"></div>
+    <div id="panel"></div>
+  </div>
+</section>
+
+<style>
+.bowls{background:var(--olive);color:#f6efe4;padding:60px 0}
+.bowls h2{color:#f6efe4}
+.bowls .sub{color:#d9cdb6}
+.btabs{display:flex;gap:8px;margin:22px 0}
+.btabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #8a876a;background:transparent;color:#f6efe4;cursor:pointer;font-weight:500;display:flex;align-items:center;gap:8px}
+.btabs button[aria-selected=true]{background:#f6efe4;color:var(--olive2);border-color:#f6efe4}
+.mark{width:16px;height:16px;border:2px solid;border-radius:3px;display:inline-grid;place-items:center;flex:none;background:#fff}
+.mark::after{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.mark.v{color:var(--veg)}.mark.n{color:var(--nonveg)}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bowl{background:#f6efe4;color:#3a2418;border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:14px;position:relative}
+.bowl.big{outline:2px solid var(--gold)}
+.bowl .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bowl h3{font-size:28px}
+.bowl .badge{font-size:13px;background:var(--gold);color:#fff;border-radius:999px;padding:3px 10px}
+.bowl ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.bowl li{display:flex;gap:10px;align-items:baseline;border-bottom:1px dashed #d8c9b0;padding-bottom:8px}
+.bowl li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;transform:translateY(-2px)}
+.bowl small{color:#7a6553}
+.bowl .add{color:#9a7a42}
+.bowl .step{color:#fff}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}}
+</style>
+<section class="bowls" id="bowls">
+  <div class="wrap">
+    <h2>Bowl House combos</h2>
+    <p class="sub">A full meal in one bowl. Rice or noodles with a wet gravy side and a crispy 65.</p>
+    <div class="btabs" role="tablist" aria-label="Bowl type">
+      <button role="tab" aria-selected="true" data-b="veg"><span class="mark v"></span>Veg bowls</button>
+      <button role="tab" aria-selected="false" data-b="nonveg"><span class="mark n"></span>Non-veg bowls</button>
+    </div>
+    <div class="bgrid" id="bgrid"></div>
+  </div>
+</section>
+
+<style>
+.cel{padding:64px 0}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:26px}
+.cc{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.cc img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.cc div{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cc h3{font-size:25px}
+.cc p{margin:0;font-size:15px;color:var(--soft)}
+.cc .btn{margin-top:auto;min-height:44px;font-size:15px}
+@media(max-width:960px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cgrid{grid-template-columns:1fr;gap:12px}.cc{display:grid;grid-template-columns:120px minmax(0,1fr)}.cc img{aspect-ratio:auto;height:100%}.cc div{padding:12px}.cc h3{font-size:22px}.cc p{font-size:14px}}
+</style>
+<section class="cel" id="celebrate">
+  <div class="wrap">
+    <h2>Let's celebrate every moment</h2>
+    <p class="sub">Birthdays, weddings, office events or a big family function. Tell us the date and headcount and we'll plan it with you.</p>
+    <div class="cgrid">
+      <article class="cc"><img src="img/cake-red-velvet.jpg" alt="Red velvet cake"><div><h3>Custom cakes</h3><p>Your flavour, size, theme and message, made to order.</p><button class="btn ol" data-enq="Custom cake">Enquire on WhatsApp</button></div></article>
+      <article class="cc"><img src="img/dessert-mousse-cup.jpg" alt="Berry mousse cup"><div><h3>Dessert tables</h3><p>Styled dessert spreads for weddings, birthdays and special events.</p><button class="btn ol" data-enq="Dessert table">Enquire on WhatsApp</button></div></article>
+      <article class="cc"><img src="img/cookie-choc-chip.jpg" alt="Chocolate chip cookies"><div><h3>Corporate orders</h3><p>Snack boxes, festive hampers and office treats with custom solutions.</p><button class="btn ol" data-enq="Corporate order">Enquire on WhatsApp</button></div></article>
+      <article class="cc"><img src="img/puff-chicken.jpg" alt="Chicken puffs"><div><h3>Bulk orders</h3><p>Puffs, cakes, breads and bowls in large quantities for functions.</p><button class="btn ol" data-enq="Bulk order">Enquire on WhatsApp</button></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.story{background:var(--card);border-block:1px solid var(--line);padding:64px 0}
+.story .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.story h2 em{color:var(--gold2)}
+.story p{font-size:17px;max-width:34em}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.why div{border:1px solid var(--line);border-radius:18px;padding:18px;background:var(--bg)}
+.why svg{width:34px;height:34px;color:var(--gold2)}
+.why b{display:block;margin-top:8px;font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.1}
+@media(max-width:820px){.story .wrap{grid-template-columns:1fr}}
+</style>
+<section class="story" id="story">
+  <div class="wrap">
+    <div>
+      <h2>Where passion meets <em>perfection</em></h2>
+      <p>At Kay's Bake House, every creation is a celebration of quality, care and creativity. From timeless classics to new favourites, we bring freshly baked happiness to your table. We don't just bake, we create memories.</p>
+      <p class="sub">A division of Swagrama Foods, Visakhapatnam.</p>
+    </div>
+    <div class="why">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21c-5-3-8-7-8-12 4 0 7 2 8 5 1-3 4-5 8-5 0 5-3 9-8 12Z"/><path d="M12 21V11"/></svg><b>Premium ingredients</b></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20h18M5 20v-7h14v7M8 9c0-2 1-2 1-4M12 9c0-2 1-2 1-4M16 9c0-2 1-2 1-4"/></svg><b>Freshly baked daily</b></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><b>Hygienic &amp; safe</b></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><b>Made with love</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.outlets{padding:64px 0}
+.ogrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.og{border:1px solid var(--line);border-radius:20px;padding:20px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.og.main{background:var(--olive);color:#f6efe4;border-color:var(--olive)}
+.og h3{font-size:26px}
+.og p{margin:0;font-size:15px}
+.og .k{font-size:13px;color:var(--gold2)}.og.main .k{color:#e3c58c}
+.og a.lnk{margin-top:auto;padding-top:8px;font-weight:600;color:var(--gold2)}
+.og.main a.lnk{color:#e3c58c}
+.calls{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media(max-width:960px){.ogrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ogrid{grid-template-columns:1fr}}
+</style>
+<section class="outlets" id="outlets">
+  <div class="wrap">
+    <h2>Visit us</h2>
+    <p class="sub">Pick up from any outlet, or ask for delivery when you order.</p>
+    <div class="ogrid" id="ogrid"></div>
+    <div class="calls">
+      <a class="btn" href="tel:+919177651999">Call 91776 51999</a>
+      <a class="btn ghost" href="tel:+919253139253">Call 92531 39253</a>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--olive2);color:#e2d8c5;padding:40px 0 100px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center}
+footer img{width:110px;height:auto;flex:none}
+footer .f1{display:flex;gap:16px;align-items:center}
+footer b{font-family:"Cormorant Garamond",serif;font-size:24px;color:#f6efe4;display:block}
+footer p{margin:2px 0;font-size:15px}
+footer a{color:#e3c58c}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.fab svg{width:30px;height:30px}
+</style>
+<footer>
+  <div class="wrap">
+    <div class="f1"><img src="img/logo-swagrama.jpg" alt="Swagrama Foods logo"><div><b>Kay's Bake House</b><p>A division of Swagrama Foods</p><p>D.No 1-59/9/10, Opp. Cricket Stadium, NH-5, Madhurawada, Visakhapatnam 530041</p></div></div>
+    <div>
+      <p>Orders &amp; WhatsApp: <a href="tel:+919177651999">91776 51999</a></p>
+      <p>Phone: <a href="tel:+919253139253">92531 39253</a></p>
+      <p>Instagram: <a href="https://instagram.com/bakehousevizag" target="_blank" rel="noopener">@bakehousevizag</a> · <a href="https://instagram.com/softyhousevizag" target="_blank" rel="noopener">@softyhousevizag</a></p>
+    </div>
+  </div>
+</footer>
+<a class="fab" id="fab" href="https://wa.me/919177651999" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.4 1.7 6.3L3.2 29l7.3-1.9c1.8 1 3.8 1.5 5.9 1.5 7 0 12.7-5.7 12.7-12.6C29.1 8.6 23 3 16 3Zm0 23.2c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.3 9.9 10.1 5.2 16 5.2s10.7 4.7 10.7 10.5S21.9 26.2 16 26.2Zm5.9-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg></a>
+
+<style>
+.scrim{position:fixed;inset:0;background:rgba(20,18,10,.5);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:32px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:20px}
+.db{overflow-y:auto;padding:16px 20px 24px;flex:1}
+.empty{text-align:center;padding:40px 10px;color:var(--soft)}
+.row{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.row img,.row .ni{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.row .ni{background:var(--olive);color:#e3c58c;display:grid;place-items:center;font:italic 600 26px "Cormorant Garamond",serif}
+.row b{display:block;line-height:1.25}
+.row small{color:var(--soft)}
+.row .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.row .opts input{grid-column:1/-1}
+.q{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.q button{width:36px;height:40px;border:0;background:none;cursor:pointer;font-size:18px}
+.q span{min-width:20px;text-align:center;font-weight:600}
+.f{display:grid;gap:12px;margin-top:20px}
+.f h3{font-size:26px;margin-top:6px}
+label{display:grid;gap:4px;font-size:14px;font-weight:500}
+input,select,textarea{width:100%;min-height:44px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:16px}
+textarea{min-height:76px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.seg label{display:block;cursor:pointer}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg span{display:grid;place-items:center;min-height:46px;font-weight:600;background:var(--card)}
+.seg input:checked+span{background:var(--olive);color:#f6efe4}
+.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:-3px}
+.df{padding:14px 20px;border-top:1px solid var(--line);display:grid;gap:8px}
+.df .btn{width:100%}
+.err{color:var(--nonveg);font-size:14px;min-height:1em;margin:0}
+.hint{font-size:13px;color:var(--soft);margin:0;text-align:center}
+.modal{position:fixed;inset:0;z-index:42;display:none;place-items:center;padding:16px}
+.modal.on{display:grid}
+.mbox{background:var(--bg);border-radius:22px;width:min(480px,100%);max-height:92vh;overflow-y:auto;padding:20px}
+.toast{position:fixed;left:50%;top:80px;transform:translateX(-50%) translateY(20px);background:var(--olive);color:#f6efe4;padding:10px 18px;border-radius:999px;z-index:50;opacity:0;transition:.2s;pointer-events:none;font-size:15px}
+.toast.on{opacity:1;transform:translateX(-50%)}
+</style>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Order list" aria-hidden="true">
+  <div class="dh"><h2>Your order</h2><button class="x" id="closeCart" aria-label="Close">×</button></div>
+  <div class="db">
+    <div id="lines"></div>
+    <form class="f" id="orderForm" novalidate>
+      <h3>Your details</h3>
+      <div class="two">
+        <label>Name<input id="oName" autocomplete="name" required></label>
+        <label>Phone<input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="Pickup or delivery">
+        <label><input type="radio" name="mode" id="mPick" value="Pickup" checked><span>Pickup</span></label>
+        <label><input type="radio" name="mode" id="mDel" value="Delivery"><span>Delivery</span></label>
+      </div>
+      <label id="outletWrap">Pickup outlet<select id="oOutlet"></select></label>
+      <div id="addrWrap" hidden class="f" style="margin:0">
+        <label>Delivery address<textarea id="oAddr" autocomplete="street-address"></textarea></label>
+        <label>Landmark / area<input id="oLand"></label>
+      </div>
+      <div class="two">
+        <label>Date<input id="oDate" type="date" required></label>
+        <label>Time<input id="oTime" type="time"></label>
+      </div>
+      <label>Anything else?<textarea id="oNote" placeholder="Allergies, packing, theme for the cake..."></textarea></label>
+    </form>
+  </div>
+  <div class="df">
+    <p class="err" id="oErr"></p>
+    <button class="btn wa" id="sendOrder">Send order on WhatsApp</button>
+    <p class="hint">Opens WhatsApp with your order typed out. We'll confirm price and timing in the chat.</p>
+  </div>
+</aside>
+
+<div class="modal" id="enqModal" role="dialog" aria-modal="true" aria-labelledby="enqTitle">
+  <div class="mbox">
+    <div class="dh" style="padding:0 0 12px"><h2 id="enqTitle" style="font-size:30px">Celebration enquiry</h2><button class="x" id="closeEnq" aria-label="Close">×</button></div>
+    <form class="f" id="enqForm" novalidate style="margin-top:8px">
+      <label>What do you need?<select id="eType"><option>Custom cake</option><option>Dessert table</option><option>Corporate order</option><option>Bulk order</option></select></label>
+      <div class="two">
+        <label>Event date<input id="eDate" type="date"></label>
+        <label>No. of people<input id="eGuests" type="number" min="1" inputmode="numeric"></label>
+      </div>
+      <label>Occasion<input id="eOcc" placeholder="Birthday, wedding, office event..."></label>
+      <div class="two">
+        <label>Name<input id="eName" autocomplete="name"></label>
+        <label>Phone<input id="ePhone" type="tel" inputmode="tel" autocomplete="tel"></label>
+      </div>
+      <label>Details<textarea id="eNote" placeholder="Flavours, theme, budget, venue..."></textarea></label>
+      <p class="err" id="eErr"></p>
+      <button class="btn wa" type="submit">Send enquiry on WhatsApp</button>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const WA='919177651999';
+const P=n=>'img/'+n+'.jpg';
+const CATS=[
+ {id:'cakes',name:'Cakes',line:'Custom cakes for every celebration.',cake:1,items:[
+  ['Chocolate Truffle','cake-chocolate-truffle'],['Red Velvet','cake-red-velvet'],['Butterscotch','cake-butterscotch'],['Black Forest','cake-black-forest'],
+  ['Blueberry','cake-blueberry'],['Fresh Fruit','cake-fresh-fruit'],['Mango Delight','cake-mango-delight'],['Plum Cake','cake-plum'],['Milkmaid Cake'],['Banana Walnut Cake']]},
+ {id:'pastries',name:'Pastries',line:'Delicate layers, rich flavours.',items:[
+  ['Choco Delight','pastry-choco-delight'],['Blueberry Cheesecake','pastry-blueberry-cheesecake'],['Black Forest Pastry','pastry-black-forest'],
+  ['Mango Pastry','pastry-mango'],['Caramel Crunch','pastry-caramel-crunch'],['Tiramisu','pastry-tiramisu']]},
+ {id:'puffs',name:'Puffs',line:'Flaky outside, flavourful inside.',items:[
+  ['Veg Puff','puff-veg','v'],['Paneer Tikka Puff','puff-paneer-tikka','v'],['Chicken Puff','puff-chicken','n'],
+  ['Corn Cheese Puff','puff-corn-cheese','v'],['Egg Puff','puff-egg','n'],['Butter Chicken Roll','puff-butter-chicken-roll','n']]},
+ {id:'snacks',name:'Snacks',line:'Quick bites, made fresh.',items:[['Sandwiches'],['Pizza'],['Burgers'],['Cream Bun']]},
+ {id:'teatime',name:'Tea-time',line:'Slices, cakes and crunch for your evening chai.',items:[
+  ['Pineapple Slice'],['Caramel Slice'],['Plum Slice'],['Brownies','dessert-brownie'],['Fruit Cake'],['Tea Cakes'],['Rusks'],['Lavash'],['Dil Pasand'],['Chocolate with Nuts']]},
+ {id:'breads',name:'Breads',line:'Fresh, soft and perfect for every day.',items:[
+  ['Milk Bread','bread-milk'],['Multigrain Bread','bread-multigrain'],['Whole Wheat Bread','bread-whole-wheat'],['Buns','bread-buns'],['Focaccia Bread','bread-focaccia'],['Sandwich Bread','bread-sandwich']]},
+ {id:'cookies',name:'Cookies',line:'Small bites of happiness.',items:[
+  ['Chocolate Chip Cookies','cookie-choc-chip'],['Oatmeal Raisin Cookies','cookie-oatmeal-raisin'],['Butter Cookies','cookie-butter'],['Almond Cookies','cookie-almond'],['Double Chocolate Cookies','cookie-double-choc'],['Bake Sticks','cookie-bake-sticks']]},
+ {id:'tarts',name:'Tarts',line:'Little shells of joy.',items:[['Blueberry Tart','tart-blueberry'],['Chocolate Tart','tart-chocolate'],['Fruit Tart','tart-fruit'],['Lemon Tart','tart-lemon']]},
+ {id:'desserts',name:'Desserts',line:'Sweet endings to beautiful moments.',items:[
+  ['Brownie','dessert-brownie'],['Mousse Cup','dessert-mousse-cup'],['Dessert Cup','dessert-dessert-cup'],['Cheesecake Cup','dessert-cheesecake-cup'],['Tiramisu Cup','dessert-tiramisu-cup'],['Chocolate Mousse','dessert-chocolate-mousse']]},
+ {id:'softy',name:'Softy ice cream',line:"Creamy. Dreamy. Delicious. It's Softy time!",softy:1,items:[
+  ['Classic Vanilla Softy','softy-vanilla'],['Chocolate Softy','softy-chocolate'],['Strawberry Softy','softy-strawberry'],['Mango Softy','softy-mango'],['Butterscotch Softy','softy-butterscotch']]}
+];
+const TOPS=['Sprinkles','Chocolate Sauce','Caramel Sauce','Brownie Crumble','Nuts'];
+const BOWLS={veg:[
+  {n:'Veg Bowl 1',parts:['Veg Fried Rice','Veg Manchurian (wet)','Paneer 65']},
+  {n:'Veg Bowl 2',parts:['Veg Noodles','Veg Manchurian (wet)','Paneer 65']},
+  {n:'Veg Full Bowl',parts:['Veg Fried Rice','Veg Noodles','Veg Manchurian (wet)','Paneer 65','Gulab Jamun'],big:1}],
+ nonveg:[
+  {n:'Non-Veg Bowl 1',parts:['Egg Fried Rice','Chilli Chicken (wet)','Chicken 65']},
+  {n:'Non-Veg Bowl 2',parts:['Egg Noodles','Chilli Chicken (wet)','Chicken 65']},
+  {n:'Non-Veg Full Bowl',parts:['Egg Fried Rice','Egg Noodles','Chilli Chicken (wet)','Chicken 65','Gulab Jamun'],big:1}]};
+const OUTLETS=[
+  {n:'Madhurawada',k:'Main branch',a:'D.No 1-59/9/10, Opp. Cricket Stadium, NH-5, Madhurawada, Visakhapatnam 530041',main:1},
+  {n:'MVP Colony',k:'Outlet',a:'MVP Colony, Visakhapatnam'},
+  {n:'Venkojipalem',k:'Outlet',a:'Venkojipalem, Visakhapatnam'},
+  {n:'Seethammadhara',k:'Outlet',a:'Seethammadhara, Visakhapatnam'}];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const ITEMS={};
+CATS.forEach(c=>c.items.forEach(([n,img,t])=>ITEMS[slug(n)]={n,img,t,cat:c.id,cake:c.cake}));
+Object.values(BOWLS).flat().forEach(b=>ITEMS[slug(b.n)]={n:b.n,cat:'bowls',parts:b.parts,t:b.n.startsWith('Veg')?'v':'n'});
+TOPS.forEach(t=>ITEMS['top-'+slug(t)]={n:'Topping: '+t,cat:'softy',top:1});
+
+let cart={};
+try{cart=JSON.parse(localStorage.getItem('kbh-cart')||'{}')||{}}catch(e){cart={}}
+for(const k in cart) if(!ITEMS[k]) delete cart[k];
+const save=()=>{try{localStorage.setItem('kbh-cart',JSON.stringify(cart))}catch(e){}};
+
+let cur='cakes';
+const ph=(it)=>it.img?`<img src="${P(it.img)}" alt="${esc(it.n)}" loading="lazy">`:esc(it.n[0]);
+const ctl=k=>cart[k]?`<div class="step"><button data-dec="${k}" aria-label="Remove one">−</button><span>${cart[k].q} added</span><button data-inc="${k}" aria-label="Add one">+</button></div>`:`<button class="add" data-inc="${k}">+ Add</button>`;
+function renderTabs(){
+  $('tabs').innerHTML=CATS.map(c=>`<button role="tab" aria-selected="${c.id===cur}" data-tab="${c.id}">${esc(c.name)}</button>`).join('');
+}
+function renderPanel(){
+  const c=CATS.find(x=>x.id===cur);
+  const withP=c.items.filter(([n,img])=>img),noP=c.items.filter(([n,img])=>!img);
+  let h=`<p class="cline">${esc(c.line)}</p>`;
+  if(withP.length)h+='<div class="items">'+withP.map(([n])=>{const k=slug(n),it=ITEMS[k];return `<article class="it"><div class="ph${c.softy?' fit':''}">${ph(it)}</div><div class="bd"><h3>${esc(n)}</h3>${it.t?`<span class="note"><span class="mark ${it.t}" style="vertical-align:-3px"></span> ${it.t==='v'?'Veg':'Non-veg'}</span>`:''}${ctl(k)}</div></article>`}).join('')+'</div>';
+  if(noP.length)h+=`<div class="more">${withP.length?'<h4>Also available</h4>':''}<div class="mlist">`+noP.map(([n])=>{const k=slug(n);return `<div class="mi"><h3>${esc(n)}</h3>${ctl(k).replace(' added','')}</div>`}).join('')+'</div></div>';
+  if(c.softy){
+    h+=`<div class="tops"><b>Toppings</b>${TOPS.map(t=>{const k='top-'+slug(t);return `<button class="chip" aria-pressed="${!!cart[k]}" data-top="${k}">${esc(t)}</button>`}).join('')}</div>
+    <div class="softycart"><img src="img/softy-cart.jpg" alt="Softy House cart and soft-serve machine" loading="lazy"><div><h3 style="font-size:28px">Softy House for your event</h3><p class="sub">Book a Softy House counter for weddings, birthdays and office events.</p><button class="btn ol" data-enq="Softy counter for event">Enquire on WhatsApp</button></div></div>`;
+  }
+  $('panel').innerHTML=h;
+}
+let bt='veg';
+function renderBowls(){
+  $('bgrid').innerHTML=BOWLS[bt].map(b=>{const k=slug(b.n);return `<article class="bowl${b.big?' big':''}"><div class="top"><h3>${esc(b.n)}</h3>${b.big?'<span class="badge">Full meal</span>':`<span class="mark ${bt==='veg'?'v':'n'}"></span>`}</div><ul>${b.parts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>${ctl(k)}</article>`}).join('');
+}
+function renderOutlets(){
+  $('ogrid').innerHTML=OUTLETS.map(o=>`<div class="og${o.main?' main':''}"><span class="k">${esc(o.k)}</span><h3>${esc(o.n)}</h3><p>${esc(o.a)}</p><a class="lnk" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Kay's Bake House "+o.a)}" target="_blank" rel="noopener">Directions →</a></div>`).join('');
+  $('oOutlet').innerHTML=OUTLETS.map(o=>`<option>${esc(o.n)}</option>`).join('');
+}
+const WEIGHTS=['½ kg','1 kg','1.5 kg','2 kg','3 kg or more'];
+function renderCart(){
+  const keys=Object.keys(cart);
+  const n=keys.reduce((s,k)=>s+cart[k].q,0);
+  $('count').textContent=n;
+  if(!keys.length){$('lines').innerHTML='<div class="empty"><p>Your order list is empty.</p><p>Add cakes, bakes, softy or bowls from the menu.</p></div>';return}
+  $('lines').innerHTML=keys.map(k=>{const it=ITEMS[k],c=cart[k];
+    const sub=it.parts?it.parts.join(' + '):it.cake?'Cake':'';
+    const opts=it.cake?`<div class="opts"><select data-o="w" data-k="${k}" aria-label="Weight">${WEIGHTS.map(w=>`<option${c.w===w?' selected':''}>${w}</option>`).join('')}</select><select data-o="e" data-k="${k}" aria-label="Egg or eggless">${['With egg','Eggless'].map(w=>`<option${c.e===w?' selected':''}>${w}</option>`).join('')}</select><input data-o="m" data-k="${k}" placeholder="Message on cake (optional)" value="${esc(c.m||'')}" aria-label="Message on cake"></div>`:'';
+    return `<div class="row">${it.img?`<img src="${P(it.img)}" alt="">`:`<div class="ni">${esc(it.n.replace('Topping: ','')[0])}</div>`}<div><b>${esc(it.n)}</b>${sub?`<small>${esc(sub)}</small>`:''}${opts}</div><div class="q"><button data-dec="${k}" aria-label="Remove one">−</button><span>${c.q}</span><button data-inc="${k}" aria-label="Add one">+</button></div></div>`}).join('');
+}
+function all(){renderPanel();renderBowls();renderCart()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+function inc(k){if(!cart[k]){cart[k]={q:0};if(ITEMS[k].cake){cart[k].w='1 kg';cart[k].e='With egg'}toast(ITEMS[k].n+' added')}cart[k].q++;save();all()}
+function dec(k){if(!cart[k])return;if(--cart[k].q<=0)delete cart[k];save();all()}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.inc){inc(t.dataset.inc)}
+  else if(t.dataset.dec){dec(t.dataset.dec)}
+  else if(t.dataset.top){const k=t.dataset.top;cart[k]?delete cart[k]:(cart[k]={q:1});save();all()}
+  else if(t.dataset.tab){cur=t.dataset.tab;renderTabs();renderPanel()}
+  else if(t.dataset.b){bt=t.dataset.b;document.querySelectorAll('.btabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.b===bt));renderBowls()}
+  else if(t.dataset.jump){cur=t.dataset.jump;renderTabs();renderPanel()}
+  else if(t.dataset.enq){openEnq(t.dataset.enq)}
+});
+$('lines').addEventListener('input',e=>{const el=e.target;if(!el.dataset.o)return;cart[el.dataset.k][el.dataset.o]=el.value;save()});
+$('lines').addEventListener('change',e=>{const el=e.target;if(!el.dataset.o)return;cart[el.dataset.k][el.dataset.o]=el.value;save()});
+
+const open=()=>{$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('closeCart').focus()};
+const close=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('enqModal').classList.remove('on')};
+$('openCart').onclick=open;$('closeCart').onclick=close;$('scrim').onclick=close;
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+function mode(){const d=$('mDel').checked;$('addrWrap').hidden=!d;$('outletWrap').hidden=d}
+$('mPick').onchange=mode;$('mDel').onchange=mode;
+
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+$('oDate').min=today();$('eDate').min=today();
+const nice=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const niceT=s=>{if(!s)return'';let [h,m]=s.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap};
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const go=url=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()};
+
+$('sendOrder').onclick=()=>{
+  const keys=Object.keys(cart),err=$('oErr');
+  const v=id=>$(id).value.trim();
+  if(!keys.length){err.textContent='Add at least one item from the menu.';return}
+  if(!v('oName')||v('oPhone').replace(/\D/g,'').length<10){err.textContent='Please add your name and a 10-digit phone number.';return}
+  const del=$('mDel').checked;
+  if(del&&!v('oAddr')){err.textContent='Please add the delivery address.';return}
+  if(!v('oDate')){err.textContent='Please pick a date.';return}
+  err.textContent='';
+  const L=keys.map((k,i)=>{const it=ITEMS[k],c=cart[k];let s=`${i+1}. ${it.n}${it.cake&&!/cake/i.test(it.n)?" Cake":""} × ${c.q}`;
+    if(it.parts)s+=` (${it.parts.join(' + ')})`;
+    if(it.cake){s+=` – ${c.w}, ${c.e}`;if(c.m&&c.m.trim())s+=`, message: "${c.m.trim()}"`}
+    return s});
+  let m=`Hi Kay's Bake House! I'd like to place an order.\n\n*Order*\n${L.join('\n')}\n\n`;
+  m+=del?`*Delivery* to:\n${v('oAddr')}${v('oLand')?'\nLandmark: '+v('oLand'):''}\n`:`*Pickup* from: ${$('oOutlet').value}\n`;
+  m+=`*Date:* ${nice(v('oDate'))}${v('oTime')?'\n*Time:* '+niceT(v('oTime')):''}\n\n*Name:* ${v('oName')}\n*Phone:* ${v('oPhone')}`;
+  if(v('oNote'))m+=`\n*Note:* ${v('oNote')}`;
+  m+=`\n\nPlease confirm the price and availability. Thank you!`;
+  go(wa(m));toast('Opening WhatsApp…');
+};
+
+function openEnq(type){
+  const sel=$('eType');if(![...sel.options].some(o=>o.text===type))sel.add(new Option(type));sel.value=type;
+  $('enqModal').classList.add('on');$('scrim').classList.add('on');setTimeout(()=>$('eDate').focus(),50);
+}
+$('closeEnq').onclick=close;
+$('enqForm').onsubmit=e=>{
+  e.preventDefault();const v=id=>$(id).value.trim();
+  if(!v('eName')||v('ePhone').replace(/\D/g,'').length<10){$('eErr').textContent='Please add your name and a 10-digit phone number.';return}
+  $('eErr').textContent='';
+  let m=`Hi Kay's Bake House! I have an enquiry.\n\n*Enquiry:* ${v('eType')}`;
+  if(v('eOcc'))m+=`\n*Occasion:* ${v('eOcc')}`;
+  if(v('eDate'))m+=`\n*Date:* ${nice(v('eDate'))}`;
+  if(v('eGuests'))m+=`\n*People:* ${v('eGuests')}`;
+  if(v('eNote'))m+=`\n*Details:* ${v('eNote')}`;
+  m+=`\n\n*Name:* ${v('eName')}\n*Phone:* ${v('ePhone')}\n\nPlease share options and pricing. Thank you!`;
+  go(wa(m));close();
+};
+const hi="Hi Kay's Bake House! I'd like to know more about your menu.";
+$('fab').href=wa(hi);$('heroWa').href=wa(hi);
+
+renderTabs();renderOutlets();mode();all();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
