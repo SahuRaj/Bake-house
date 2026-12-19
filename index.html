@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kay's Bake House, Visakhapatnam">
 <meta property="og:description" content="Cakes, puffs, breads, softy ice cream and combo bowls. Order on WhatsApp for pickup or delivery, and corporate orders for offices.">
-<meta property="og:image" content="img/hero-wide.jpg">
+<meta property="og:image" content="img/hero-real.jpg">
 <meta name="theme-color" content="#4f4e37">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Bakery","name":"Kay's Bake House","telephone":"+91 91776 51999","servesCuisine":"Bakery","address":{"@type":"PostalAddress","streetAddress":"D.No 1-59/9/10, Opp. Cricket Stadium, NH-5, Madhurawada","addressLocality":"Visakhapatnam","addressRegion":"Andhra Pradesh","postalCode":"530041","addressCountry":"IN"},"parentOrganization":{"@type":"Organization","name":"Swagrama Foods"},"sameAs":["https://instagram.com/bakehousevizag","https://instagram.com/softyhousevizag"]}</script>
 <link rel="icon" type="image/png" href="img/favicon.png">
@@ -110,13 +110,25 @@ nav a:hover{color:var(--gold2)}
 .mf.after{padding-top:22px}
 .mf.after h2{margin-top:0}
 </style>
-<section class="ph-hero" id="top">
-  <picture><source media="(max-width:700px)" srcset="img/hero.jpg"><img src="img/hero-wide.jpg" alt="Chocolate truffle cake, a pastry slice and a softy cone"></picture>
-  <div class="wrap">
+<style>
+.hx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--olive);color:#f6efe4;min-height:min(80vh,660px)}
+.hx-txt{display:flex;align-items:center;padding:56px 40px 56px max(20px,calc((100vw - 1240px)/2 + 20px))}
+.hx h1{font-size:clamp(40px,4.8vw,66px);color:#f6efe4}
+.hx h1 em{color:#e3c58c}
+.hx p{font-size:18px;color:#e2d8c5;margin:18px 0 28px;max-width:28em}
+.hx .acts{display:flex;flex-wrap:wrap;gap:12px}
+.hx .ghost{color:#f6efe4}
+.hx-ph{display:block;min-height:100%}
+.hx-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
+@media(max-width:860px){.hx{grid-template-columns:1fr;min-height:0}.hx-ph{order:-1;height:min(52vh,420px)}.hx-txt{padding:30px 20px 34px}.hx p{font-size:17px;margin:12px 0 22px}}
+</style>
+<section class="hx" id="top">
+  <div class="hx-txt"><div>
     <h1>Baked with <em>love</em>. Made for you.</h1>
-    <p>Fresh from our ovens in Vizag. Add what you like and send your order on WhatsApp, for pickup or delivery.</p>
+    <p>Cakes, breads, puffs, softy and combo bowls, fresh from our ovens in Vizag. Add what you like and send your order on WhatsApp.</p>
     <div class="acts"><a class="btn" href="#menu">Order now</a><a class="btn ghost" href="#corporate">Corporate orders</a></div>
-  </div>
+  </div></div>
+  <picture class="hx-ph"><img src="img/hero-real.jpg" alt="Kay's Bake House celebration cake with pizza, multigrain bread, focaccia, cookies and chilli chicken"></picture>
 </section>
 <style>
 .trust{background:var(--card);border-bottom:1px solid var(--line)}
@@ -165,7 +177,7 @@ nav a:hover{color:var(--gold2)}
       <a class="tile" href="#menu" data-jump="teatime" data-go="1"><span class="ci"><img src="img/bread-multigrain.jpg" alt="" loading="lazy"></span><b>Tea-time &amp; Breads</b></a>
       <a class="tile" href="#menu" data-jump="desserts" data-go="1"><span class="ci"><img src="img/dessert-mousse-cup.jpg" alt="" loading="lazy"></span><b>Desserts</b></a>
       <a class="tile" href="#menu" data-jump="softy" data-go="1"><span class="ci" style="background:#f4eade"><img src="img/softy-strawberry.jpg" alt="" loading="lazy" style="object-position:50% 12%;transform:scale(1.5);transform-origin:50% 0"></span><b>Softy</b></a>
-      <a class="tile" href="#bowls"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8 20h8M9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/></svg></span><b>Bowl House</b></a>
+      <a class="tile" href="#bowls"><span class="ci"><img src="img/chilli-chicken.jpg" alt="" loading="lazy"></span><b>Bowl House</b></a>
     </div>
   </div>
 </section>
@@ -204,12 +216,7 @@ nav a:hover{color:var(--gold2)}
         <a class="btn ghost" href="tel:+919177651999">Call 91776 51999</a>
       </div>
     </div>
-    <div class="mosaic">
-      <img src="img/puff-chicken.jpg" alt="Chicken puffs" loading="lazy">
-      <img src="img/pastry-choco-delight.jpg" alt="Choco delight pastry" loading="lazy">
-      <img src="img/cookie-choc-chip.jpg" alt="Chocolate chip cookies" loading="lazy">
-      <img src="img/dessert-cheesecake-cup.jpg" alt="Cheesecake cups" loading="lazy">
-    </div>
+    <figure class="cph"><img src="img/spread.jpg" alt="Kay's Bake House pizza, chilli chicken, chilli paneer, breads, cookies and bake sticks" loading="lazy"></figure>
   </div>
 </section>
 
@@ -361,7 +368,7 @@ nav a:hover{color:var(--gold2)}
     <h2>Let's celebrate every moment</h2>
     <p class="sub">Birthdays, weddings or a big family function. Tell us the date and headcount and we'll plan it with you.</p>
     <div class="cgrid">
-      <article class="cc"><img src="img/cake-red-velvet.jpg" alt="Red velvet cake"><div><h3>Custom cakes</h3><p>Your flavour, size, theme and message, made to order.</p><button class="btn ol" data-enq="Custom cake">Enquire on WhatsApp</button></div></article>
+      <article class="cc"><img src="img/cake-custom.jpg" alt="Custom birthday cake by Kay's Bake House"><div><h3>Custom cakes</h3><p>Your flavour, size, theme and message, made to order.</p><button class="btn ol" data-enq="Custom cake">Enquire on WhatsApp</button></div></article>
       <article class="cc"><img src="img/dessert-mousse-cup.jpg" alt="Berry mousse cup"><div><h3>Dessert tables</h3><p>Styled dessert spreads for weddings, birthdays and special events.</p><button class="btn ol" data-enq="Dessert table">Enquire on WhatsApp</button></div></article>
       <article class="cc"><img src="img/softy-cart.jpg" alt="Softy House ice cream counter"><div><h3>Softy counter</h3><p>A Softy House ice cream counter for weddings, birthdays and events.</p><button class="btn ol" data-enq="Softy counter for event">Enquire on WhatsApp</button></div></article>
       <article class="cc"><img src="img/puff-chicken.jpg" alt="Chicken puffs"><div><h3>Bulk orders</h3><p>Puffs, cakes, breads and bowls in large quantities for functions.</p><button class="btn ol" data-enq="Bulk order">Enquire on WhatsApp</button></div></article>
@@ -555,6 +562,9 @@ body.hascart .fab{display:none}
 
 <style>
 /* design pass:*/
+.cph{margin:0;border-radius:28px;overflow:hidden;border:2px solid var(--gold);aspect-ratio:4/3}
+.cph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.cph{order:-1;border-radius:20px}}
 .sph{margin:0;justify-self:center;width:min(100%,420px);aspect-ratio:1;border-radius:220px 220px 28px 28px;overflow:hidden;border:2px solid var(--gold)}
 .sph img{width:100%;height:100%;object-fit:cover}
 /* one type scale, one spacing rhythm, readable buttons */
@@ -589,7 +599,7 @@ const GROUPS=[
  {id:'savoury',name:'Savoury',subs:[
   {h:'Puffs & rolls',items:[['Veg Puff','puff-veg','v'],['Paneer Tikka Puff','puff-paneer-tikka','v'],['Corn Cheese Puff','puff-corn-cheese','v'],
    ['Chicken Puff','puff-chicken','n'],['Egg Puff','puff-egg','n'],['Butter Chicken Roll','puff-butter-chicken-roll','n']]},
-  {h:'Quick bites',items:[['Sandwiches'],['Pizza'],['Burgers'],['Cream Bun']]}]},
+  {h:'Quick bites',items:[['Sandwiches'],['Pizza','snack-pizza'],['Burgers'],['Cream Bun']]}]},
  {id:'teatime',name:'Tea-time & Breads',subs:[
   {h:'Tea-time',items:[['Pineapple Slice'],['Caramel Slice'],['Plum Slice'],['Fruit Cake'],['Tea Cakes'],['Rusks'],['Lavash'],['Dil Pasand'],['Chocolate with Nuts']]},
   {h:'Cookies',items:[['Chocolate Chip Cookies','cookie-choc-chip'],['Oatmeal Raisin Cookies','cookie-oatmeal-raisin'],['Butter Cookies','cookie-butter'],['Almond Cookies','cookie-almond'],['Double Chocolate Cookies','cookie-double-choc'],['Bake Sticks','cookie-bake-sticks']]},
