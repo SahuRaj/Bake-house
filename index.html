@@ -171,6 +171,26 @@ nav a:hover{color:var(--gold2)}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin;position:sticky;top:68px;z-index:5;background:var(--bg)}
 .tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
 .tabs button[aria-selected=true]{background:var(--olive);border-color:var(--olive);color:#f6efe4}
+.msub{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin:34px 0 4px;padding-bottom:10px;border-bottom:1.5px solid var(--gold)}
+.msub:first-child{margin-top:18px}
+.msub h3{font-size:30px}
+.msub p{margin:0;font-size:14px;color:var(--soft)}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+.mrow{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.th{width:60px;height:60px;border-radius:50%;overflow:hidden;flex:none;background:#efe5d4}
+.th img{width:100%;height:100%;object-fit:cover}
+.th.fit{background:#f4eade}.th.fit img{object-fit:cover;object-position:50% 12%;transform:scale(1.6);transform-origin:50% 0}
+.th.ni{display:grid;place-items:center;background:light-dark(#ece3d2,#3a392b);color:var(--gold2);font:italic 600 26px "Cormorant Garamond",serif}
+.nm{flex:1}
+.nm h4{margin:0;font:600 21px/1.2 "Cormorant Garamond",Georgia,serif}
+.nm small{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft);margin-top:2px}
+.nm .mark{width:13px;height:13px;border-width:1.5px}.nm .mark::after{width:5px;height:5px}
+.plus{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);background:transparent;color:var(--gold2);font-size:24px;line-height:1;cursor:pointer;flex:none}
+.plus:hover{background:var(--gold);color:#fff}
+.mini{display:flex;align-items:center;background:var(--gold);color:#fff;border-radius:999px;flex:none}
+.mini button{width:40px;height:44px;border:0;background:none;color:#fff;font-size:20px;cursor:pointer}
+.mini span{min-width:16px;text-align:center;font-weight:600}
+@media(max-width:760px){.mgrid{grid-template-columns:1fr}.msub h3{font-size:26px}}
 .cline{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--gold2);margin:8px 0 18px}
 .items{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
@@ -202,7 +222,7 @@ nav a:hover{color:var(--gold2)}
 <section class="menu" id="menu">
   <div class="wrap">
     <div class="mhead">
-      <div><h2>Our menu</h2><p class="sub">Tap Add on anything you like. Prices are confirmed on WhatsApp.</p></div>
+      <div><h2>Our menu</h2><p class="sub">Tap + to add. We confirm prices on WhatsApp.</p></div>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="Menu categories"></div>
     <div id="panel"></div>
@@ -392,6 +412,13 @@ textarea{min-height:76px;resize:vertical}
 .toast{position:fixed;left:50%;top:80px;transform:translateX(-50%) translateY(20px);background:var(--olive);color:#f6efe4;padding:10px 18px;border-radius:999px;z-index:50;opacity:0;transition:.2s;pointer-events:none;font-size:15px}
 .toast.on{opacity:1;transform:translateX(-50%)}
 </style>
+<style>
+.obar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 10px 0 20px;border:0;border-radius:999px;background:var(--olive);color:#f6efe4;box-shadow:0 8px 28px rgba(0,0,0,.28);cursor:pointer;font-weight:500;width:min(460px,calc(100% - 32px));justify-content:space-between}
+.obar b{font-weight:600}
+.obar span.go{background:var(--wa);color:#fff;border-radius:999px;padding:9px 14px;font-size:15px}
+body.hascart .fab{display:none}
+</style>
+<button class="obar" id="obar" hidden><b id="obarN">0 items</b><span class="go">Review &amp; send on WhatsApp</span></button>
 <div class="scrim" id="scrim"></div>
 <aside class="drawer" id="drawer" aria-label="Order list" aria-hidden="true">
   <div class="dh"><h2>Your order</h2><button class="x" id="closeCart" aria-label="Close">×</button></div>
@@ -456,29 +483,28 @@ textarea{min-height:76px;resize:vertical}
 {
 const WA='919177651999';
 const P=n=>'img/'+n+'.jpg';
-const CATS=[
- {id:'cakes',name:'Cakes',line:'Custom cakes for every celebration.',cake:1,items:[
-  ['Chocolate Truffle','cake-chocolate-truffle'],['Red Velvet','cake-red-velvet'],['Butterscotch','cake-butterscotch'],['Black Forest','cake-black-forest'],
-  ['Blueberry','cake-blueberry'],['Fresh Fruit','cake-fresh-fruit'],['Mango Delight','cake-mango-delight'],['Plum Cake','cake-plum'],['Milkmaid Cake'],['Banana Walnut Cake']]},
- {id:'pastries',name:'Pastries',line:'Delicate layers, rich flavours.',items:[
-  ['Choco Delight','pastry-choco-delight'],['Blueberry Cheesecake','pastry-blueberry-cheesecake'],['Black Forest Pastry','pastry-black-forest'],
-  ['Mango Pastry','pastry-mango'],['Caramel Crunch','pastry-caramel-crunch'],['Tiramisu','pastry-tiramisu']]},
- {id:'puffs',name:'Puffs',line:'Flaky outside, flavourful inside.',items:[
-  ['Veg Puff','puff-veg','v'],['Paneer Tikka Puff','puff-paneer-tikka','v'],['Chicken Puff','puff-chicken','n'],
-  ['Corn Cheese Puff','puff-corn-cheese','v'],['Egg Puff','puff-egg','n'],['Butter Chicken Roll','puff-butter-chicken-roll','n']]},
- {id:'snacks',name:'Snacks',line:'Quick bites, made fresh.',items:[['Sandwiches'],['Pizza'],['Burgers'],['Cream Bun']]},
- {id:'teatime',name:'Tea-time',line:'Slices, cakes and crunch for your evening chai.',items:[
-  ['Pineapple Slice'],['Caramel Slice'],['Plum Slice'],['Brownies','dessert-brownie'],['Fruit Cake'],['Tea Cakes'],['Rusks'],['Lavash'],['Dil Pasand'],['Chocolate with Nuts']]},
- {id:'breads',name:'Breads',line:'Fresh, soft and perfect for every day.',items:[
-  ['Milk Bread','bread-milk'],['Multigrain Bread','bread-multigrain'],['Whole Wheat Bread','bread-whole-wheat'],['Buns','bread-buns'],['Focaccia Bread','bread-focaccia'],['Sandwich Bread','bread-sandwich']]},
- {id:'cookies',name:'Cookies',line:'Small bites of happiness.',items:[
-  ['Chocolate Chip Cookies','cookie-choc-chip'],['Oatmeal Raisin Cookies','cookie-oatmeal-raisin'],['Butter Cookies','cookie-butter'],['Almond Cookies','cookie-almond'],['Double Chocolate Cookies','cookie-double-choc'],['Bake Sticks','cookie-bake-sticks']]},
- {id:'tarts',name:'Tarts',line:'Little shells of joy.',items:[['Blueberry Tart','tart-blueberry'],['Chocolate Tart','tart-chocolate'],['Fruit Tart','tart-fruit'],['Lemon Tart','tart-lemon']]},
- {id:'desserts',name:'Desserts',line:'Sweet endings to beautiful moments.',items:[
-  ['Brownie','dessert-brownie'],['Mousse Cup','dessert-mousse-cup'],['Dessert Cup','dessert-dessert-cup'],['Cheesecake Cup','dessert-cheesecake-cup'],['Tiramisu Cup','dessert-tiramisu-cup'],['Chocolate Mousse','dessert-chocolate-mousse']]},
- {id:'softy',name:'Softy ice cream',line:"Creamy. Dreamy. Delicious. It's Softy time!",softy:1,items:[
-  ['Classic Vanilla Softy','softy-vanilla'],['Chocolate Softy','softy-chocolate'],['Strawberry Softy','softy-strawberry'],['Mango Softy','softy-mango'],['Butterscotch Softy','softy-butterscotch']]}
+const GROUPS=[
+ {id:'cakes',name:'Cakes & Pastries',subs:[
+  {h:'Cakes',note:'Pick weight, egg or eggless, and a message in your order list.',cake:1,items:[
+   ['Chocolate Truffle','cake-chocolate-truffle'],['Red Velvet','cake-red-velvet'],['Butterscotch','cake-butterscotch'],['Black Forest','cake-black-forest'],
+   ['Blueberry','cake-blueberry'],['Fresh Fruit','cake-fresh-fruit'],['Mango Delight','cake-mango-delight'],['Plum Cake','cake-plum'],['Milkmaid Cake'],['Banana Walnut Cake']]},
+  {h:'Pastries',items:[['Choco Delight','pastry-choco-delight'],['Blueberry Cheesecake','pastry-blueberry-cheesecake'],['Black Forest Pastry','pastry-black-forest'],
+   ['Mango Pastry','pastry-mango'],['Caramel Crunch','pastry-caramel-crunch'],['Tiramisu','pastry-tiramisu']]},
+  {h:'Tarts',items:[['Blueberry Tart','tart-blueberry'],['Chocolate Tart','tart-chocolate'],['Fruit Tart','tart-fruit'],['Lemon Tart','tart-lemon']]}]},
+ {id:'savoury',name:'Savoury',subs:[
+  {h:'Puffs & rolls',items:[['Veg Puff','puff-veg','v'],['Paneer Tikka Puff','puff-paneer-tikka','v'],['Corn Cheese Puff','puff-corn-cheese','v'],
+   ['Chicken Puff','puff-chicken','n'],['Egg Puff','puff-egg','n'],['Butter Chicken Roll','puff-butter-chicken-roll','n']]},
+  {h:'Quick bites',items:[['Sandwiches'],['Pizza'],['Burgers'],['Cream Bun']]}]},
+ {id:'teatime',name:'Tea-time & Breads',subs:[
+  {h:'Tea-time',items:[['Pineapple Slice'],['Caramel Slice'],['Plum Slice'],['Fruit Cake'],['Tea Cakes'],['Rusks'],['Lavash'],['Dil Pasand'],['Chocolate with Nuts']]},
+  {h:'Cookies',items:[['Chocolate Chip Cookies','cookie-choc-chip'],['Oatmeal Raisin Cookies','cookie-oatmeal-raisin'],['Butter Cookies','cookie-butter'],['Almond Cookies','cookie-almond'],['Double Chocolate Cookies','cookie-double-choc'],['Bake Sticks','cookie-bake-sticks']]},
+  {h:'Breads',items:[['Milk Bread','bread-milk'],['Multigrain Bread','bread-multigrain'],['Whole Wheat Bread','bread-whole-wheat'],['Buns','bread-buns'],['Focaccia Bread','bread-focaccia'],['Sandwich Bread','bread-sandwich']]}]},
+ {id:'desserts',name:'Desserts',subs:[
+  {h:'Desserts',items:[['Brownie','dessert-brownie'],['Mousse Cup','dessert-mousse-cup'],['Dessert Cup','dessert-dessert-cup'],['Cheesecake Cup','dessert-cheesecake-cup'],['Tiramisu Cup','dessert-tiramisu-cup'],['Chocolate Mousse','dessert-chocolate-mousse']]}]},
+ {id:'softy',name:'Softy',subs:[
+  {h:'Softy ice cream',softy:1,items:[['Classic Vanilla Softy','softy-vanilla'],['Chocolate Softy','softy-chocolate'],['Strawberry Softy','softy-strawberry'],['Mango Softy','softy-mango'],['Butterscotch Softy','softy-butterscotch']]}]}
 ];
+const ALIAS={pastries:'cakes',tarts:'cakes',puffs:'savoury',snacks:'savoury',breads:'teatime',cookies:'teatime'};
 const TOPS=['Sprinkles','Chocolate Sauce','Caramel Sauce','Brownie Crumble','Nuts'];
 const BOWLS={veg:[
   {n:'Veg Bowl 1',parts:['Veg Fried Rice','Veg Manchurian (wet)','Paneer 65']},
@@ -498,7 +524,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
 const ITEMS={};
-CATS.forEach(c=>c.items.forEach(([n,img,t])=>ITEMS[slug(n)]={n,img,t,cat:c.id,cake:c.cake}));
+GROUPS.forEach(g=>g.subs.forEach(sb=>sb.items.forEach(([n,img,t])=>ITEMS[slug(n)]={n,img,t,cat:g.id,cake:sb.cake,softy:sb.softy})));
 Object.values(BOWLS).flat().forEach(b=>ITEMS[slug(b.n)]={n:b.n,cat:'bowls',parts:b.parts,t:b.n.startsWith('Veg')?'v':'n'});
 TOPS.forEach(t=>ITEMS['top-'+slug(t)]={n:'Topping: '+t,cat:'softy',top:1});
 
@@ -509,20 +535,20 @@ const save=()=>{try{localStorage.setItem('kbh-cart',JSON.stringify(cart))}catch(
 
 let cur='cakes';
 const ph=(it)=>it.img?`<img src="${P(it.img)}" alt="${esc(it.n)}" loading="lazy">`:esc(it.n[0]);
+const ctl2=k=>{const n=esc(ITEMS[k].n);return cart[k]?`<div class="mini"><button data-dec="${k}" aria-label="Remove one ${n}">−</button><span>${cart[k].q}</span><button data-inc="${k}" aria-label="Add one more ${n}">+</button></div>`:`<button class="plus" data-inc="${k}" aria-label="Add ${n}">+</button>`};
 const ctl=k=>cart[k]?`<div class="step"><button data-dec="${k}" aria-label="Remove one">−</button><span>${cart[k].q} added</span><button data-inc="${k}" aria-label="Add one">+</button></div>`:`<button class="add" data-inc="${k}">+ Add</button>`;
 function renderTabs(){
-  $('tabs').innerHTML=CATS.map(c=>`<button role="tab" aria-selected="${c.id===cur}" data-tab="${c.id}">${esc(c.name)}</button>`).join('');
+  $('tabs').innerHTML=GROUPS.map(c=>`<button role="tab" aria-selected="${c.id===cur}" data-tab="${c.id}">${esc(c.name)}</button>`).join('');
 }
 function renderPanel(){
-  const c=CATS.find(x=>x.id===cur);
-  const withP=c.items.filter(([n,img])=>img),noP=c.items.filter(([n,img])=>!img);
-  let h=`<p class="cline">${esc(c.line)}</p>`;
-  if(withP.length)h+='<div class="items">'+withP.map(([n])=>{const k=slug(n),it=ITEMS[k];return `<article class="it"><div class="ph${c.softy?' fit':''}">${ph(it)}</div><div class="bd"><h3>${esc(n)}</h3>${it.t?`<span class="note"><span class="mark ${it.t}" style="vertical-align:-3px"></span> ${it.t==='v'?'Veg':'Non-veg'}</span>`:''}${ctl(k)}</div></article>`}).join('')+'</div>';
-  if(noP.length)h+=`<div class="more">${withP.length?'<h4>Also available</h4>':''}<div class="mlist">`+noP.map(([n])=>{const k=slug(n);return `<div class="mi"><h3>${esc(n)}</h3>${ctl(k).replace(' added','')}</div>`}).join('')+'</div></div>';
-  if(c.softy){
-    h+=`<div class="tops"><b>Toppings</b>${TOPS.map(t=>{const k='top-'+slug(t);return `<button class="chip" aria-pressed="${!!cart[k]}" data-top="${k}">${esc(t)}</button>`}).join('')}</div>
-    <div class="softycart"><img src="img/softy-cart.jpg" alt="Softy House cart and soft-serve machine" loading="lazy"><div><h3 style="font-size:28px">Softy House for your event</h3><p class="sub">Book a Softy House counter for weddings, birthdays and office events.</p><button class="btn ol" data-enq="Softy counter for event">Enquire on WhatsApp</button></div></div>`;
-  }
+  const g=GROUPS.find(x=>x.id===cur);
+  let h='';
+  g.subs.forEach(sb=>{
+    if(g.subs.length>1||sb.note)h+=`<div class="msub"><h3>${esc(sb.h)}</h3>${sb.note?`<p>${esc(sb.note)}</p>`:''}</div>`;
+    h+='<div class="mgrid">'+sb.items.map(([n])=>{const k=slug(n),it=ITEMS[k];
+      return `<div class="mrow"><span class="th${it.img?'':' ni'}${sb.softy?' fit':''}">${it.img?`<img src="${P(it.img)}" alt="" loading="lazy">`:esc(n[0])}</span><div class="nm"><h4>${esc(n)}</h4>${it.t?`<small><span class="mark ${it.t}"></span>${it.t==='v'?'Veg':'Non-veg'}</small>`:''}</div>${ctl2(k)}</div>`}).join('')+'</div>';
+    if(sb.softy)h+=`<div class="tops"><b>Toppings</b>${TOPS.map(t=>{const k='top-'+slug(t);return `<button class="chip" aria-pressed="${!!cart[k]}" data-top="${k}">${esc(t)}</button>`}).join('')}</div>`;
+  });
   $('panel').innerHTML=h;
 }
 let bt='veg';
@@ -538,6 +564,7 @@ function renderCart(){
   const keys=Object.keys(cart);
   const n=keys.reduce((s,k)=>s+cart[k].q,0);
   $('count').textContent=n;
+  const ob=$('obar');if(ob){ob.hidden=!n;$('obarN').textContent=n+(n===1?' item':' items');document.body.classList.toggle('hascart',!!n)}
   if(!keys.length){$('lines').innerHTML='<div class="empty"><p>Your order list is empty.</p><p>Add cakes, bakes, softy or bowls from the menu.</p></div>';return}
   $('lines').innerHTML=keys.map(k=>{const it=ITEMS[k],c=cart[k];
     const sub=it.parts?it.parts.join(' + '):it.cake?'Cake':'';
@@ -558,7 +585,7 @@ document.addEventListener('click',e=>{
   else if(t.dataset.top){const k=t.dataset.top;cart[k]?delete cart[k]:(cart[k]={q:1});save();all()}
   else if(t.dataset.tab){cur=t.dataset.tab;renderTabs();renderPanel()}
   else if(t.dataset.b){bt=t.dataset.b;document.querySelectorAll('.btabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.b===bt));renderBowls()}
-  else if(t.dataset.jump){cur=t.dataset.jump;renderTabs();renderPanel();if(t.dataset.go)document.getElementById('menu').scrollIntoView()}
+  else if(t.dataset.jump){cur=ALIAS[t.dataset.jump]||t.dataset.jump;renderTabs();renderPanel();if(t.dataset.go)document.getElementById('menu').scrollIntoView()}
   else if(t.dataset.enq){openEnq(t.dataset.enq)}
 });
 $('lines').addEventListener('input',e=>{const el=e.target;if(!el.dataset.o)return;cart[el.dataset.k][el.dataset.o]=el.value;save()});
@@ -566,7 +593,7 @@ $('lines').addEventListener('change',e=>{const el=e.target;if(!el.dataset.o)retu
 
 const open=()=>{$('drawer').classList.add('on');$('scrim').classList.add('on');$('drawer').setAttribute('aria-hidden','false');$('closeCart').focus()};
 const close=()=>{$('drawer').classList.remove('on');$('scrim').classList.remove('on');$('drawer').setAttribute('aria-hidden','true');$('enqModal').classList.remove('on')};
-$('openCart').onclick=open;$('closeCart').onclick=close;$('scrim').onclick=close;
+$('openCart').onclick=open;$('obar').onclick=open;$('closeCart').onclick=close;$('scrim').onclick=close;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 
 function mode(){const d=$('mDel').checked;$('addrWrap').hidden=!d;$('outletWrap').hidden=d}
