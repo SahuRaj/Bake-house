@@ -111,24 +111,34 @@ nav a:hover{color:var(--gold2)}
 .mf.after h2{margin-top:0}
 </style>
 <style>
-.hx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--olive);color:#f6efe4;min-height:min(80vh,660px)}
-.hx-txt{display:flex;align-items:center;padding:56px 40px 56px max(20px,calc((100vw - 1240px)/2 + 20px))}
+.hx{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:24px;background:var(--olive);color:#f6efe4;overflow:hidden;padding:40px max(20px,calc((100vw - 1240px)/2 + 20px)) 0}
+.hx .leaf{position:absolute;left:-30px;top:-20px;width:300px;color:#b8955a;opacity:.35;pointer-events:none}
+.hx .leaf2{left:auto;right:-60px;top:auto;bottom:-40px;transform:rotate(160deg);opacity:.25}
+.hx-txt{position:relative;padding:24px 0 64px}
 .hx h1{font-size:clamp(40px,4.8vw,66px);color:#f6efe4}
 .hx h1 em{color:#e3c58c}
 .hx p{font-size:18px;color:#e2d8c5;margin:18px 0 28px;max-width:28em}
 .hx .acts{display:flex;flex-wrap:wrap;gap:12px}
 .hx .ghost{color:#f6efe4}
-.hx-ph{display:block;min-height:100%}
-.hx-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-@media(max-width:860px){.hx{grid-template-columns:1fr;min-height:0}.hx-ph{order:-1;height:min(52vh,420px)}.hx-txt{padding:30px 20px 34px}.hx p{font-size:17px;margin:12px 0 22px}}
+.hx-art{position:relative;width:100%;max-width:680px;justify-self:end;aspect-ratio:1600/1301;align-self:end}
+.hx-arch{position:absolute;top:26%;left:4%;right:4%;bottom:0;border-radius:999px 999px 0 0;overflow:hidden}
+.hx-arch img{position:absolute;width:108.7%;height:135.14%;left:-4.35%;top:-35.14%;max-width:none}
+.hx-art::after{content:"";position:absolute;top:26%;left:4%;right:4%;bottom:0;border:3px solid #c9a86a;border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.hx-pop{position:absolute;left:33.375%;top:6.4566%;width:35.5625%;z-index:2}
+@media(max-width:860px){.hx{grid-template-columns:1fr;padding-top:18px;gap:0}.hx-art{order:-1;justify-self:center;max-width:460px}.hx-txt{padding:26px 0 34px}.hx p{font-size:17px;margin:12px 0 22px}.hx .leaf{width:200px}}
 </style>
 <section class="hx" id="top">
-  <div class="hx-txt"><div>
+  <svg class="leaf" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 190C60 140 110 90 190 10"/><path d="M40 160c-4-22 6-38 26-44-2 22-10 36-26 44Z"/><path d="M40 160c22 2 38-8 44-26-22 0-36 8-44 26Z"/><path d="M80 120c-4-22 6-38 26-44-2 22-10 36-26 44Z"/><path d="M80 120c22 2 38-8 44-26-22 0-36 8-44 26Z"/><path d="M120 80c-4-20 6-34 24-40-2 20-10 32-24 40Z"/><path d="M120 80c20 2 34-8 40-24-20 0-32 8-40 24Z"/><path d="M160 40c-2-14 4-24 16-28-2 14-6 22-16 28Z"/></svg>
+  <svg class="leaf leaf2" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M10 190C60 140 110 90 190 10"/><path d="M40 160c-4-22 6-38 26-44-2 22-10 36-26 44Z"/><path d="M40 160c22 2 38-8 44-26-22 0-36 8-44 26Z"/><path d="M80 120c-4-22 6-38 26-44-2 22-10 36-26 44Z"/><path d="M80 120c22 2 38-8 44-26-22 0-36 8-44 26Z"/><path d="M120 80c-4-20 6-34 24-40-2 20-10 32-24 40Z"/></svg>
+  <div class="hx-txt">
     <h1>Baked with <em>love</em>. Made for you.</h1>
     <p>Cakes, breads, puffs, softy and combo bowls, fresh from our ovens in Vizag. Add what you like and send your order on WhatsApp.</p>
     <div class="acts"><a class="btn" href="#menu">Order now</a><a class="btn ghost" href="#corporate">Corporate orders</a></div>
-  </div></div>
-  <picture class="hx-ph"><img src="img/hero-real.jpg" alt="Kay's Bake House celebration cake with pizza, multigrain bread, focaccia, cookies and chilli chicken"></picture>
+  </div>
+  <div class="hx-art">
+    <div class="hx-arch"><img src="img/hero-real.jpg" alt="Kay's Bake House celebration cake with pizza, multigrain bread, focaccia, cookies and chilli chicken"></div>
+    <img class="hx-pop" src="img/cake-pop.png" alt="">
+  </div>
 </section>
 <style>
 .trust{background:var(--card);border-bottom:1px solid var(--line)}
